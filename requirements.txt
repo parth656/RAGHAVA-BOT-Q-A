@@ -17,3 +17,5 @@ networkx
 scikit-learn
 langchain-ollama
 flask
+reportlab
+python-dotenv

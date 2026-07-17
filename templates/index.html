@@ -1,162 +1,391 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Raghava Real Estate — Chat</title>
+    <meta charset="UTF-8">
+    <title>Raghava AI Chatbot</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
+        * {
+            box-sizing: border-box;
+        }
 
         body {
-            font-family: "Segoe UI", Arial, sans-serif;
-            background: #f0f2f5;
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f7fb;
+            height: 100vh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
         }
 
         .chat-container {
-            width: 420px;
-            max-width: 95%;
-            background: #fff;
-            border-radius: 14px;
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            width: 95%;
+            max-width: 900px;
+            height: 92vh;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 10px 35px rgba(0, 0, 0, 0.12);
             display: flex;
             flex-direction: column;
             overflow: hidden;
-            height: 600px;
         }
 
         .chat-header {
-            background: #1a5d3a;
-            color: #fff;
-            padding: 16px 20px;
+            background: linear-gradient(135deg, #1f4fd8, #0f9fcb);
+            color: white;
+            padding: 18px 22px;
         }
 
-        .chat-header h2 { font-size: 18px; }
-        .chat-header p { font-size: 12px; opacity: 0.85; margin-top: 2px; }
-
-        .chat-body {
-            flex: 1;
-            padding: 16px;
-            overflow-y: auto;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            background: #f7f9f8;
+        .chat-header h2 {
+            margin: 0;
+            font-size: 22px;
         }
 
-        .msg {
-            max-width: 80%;
-            padding: 10px 14px;
-            border-radius: 14px;
+        .chat-header p {
+            margin: 5px 0 0;
             font-size: 14px;
-            line-height: 1.4;
+            opacity: 0.9;
+        }
+
+        .chat-box {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            background: #f7f9fc;
+        }
+
+        .message-row {
+            display: flex;
+            margin-bottom: 14px;
+            animation: fadeIn 0.2s ease-in-out;
+        }
+
+        .message-row.user {
+            justify-content: flex-end;
+        }
+
+        .message-row.bot {
+            justify-content: flex-start;
+        }
+
+        .message {
+            max-width: 75%;
+            padding: 12px 15px;
+            border-radius: 16px;
+            font-size: 15px;
+            line-height: 1.5;
+            white-space: pre-wrap;
             word-wrap: break-word;
         }
 
-        .user-msg {
-            align-self: flex-end;
-            background: #1a5d3a;
-            color: #fff;
+        .user .message {
+            background: #1f4fd8;
+            color: white;
             border-bottom-right-radius: 4px;
         }
 
-        .bot-msg {
-            align-self: flex-start;
-            background: #e4e6eb;
-            color: #111;
+        .bot .message {
+            background: white;
+            color: #222;
+            border: 1px solid #e1e6ef;
             border-bottom-left-radius: 4px;
         }
 
-        .chat-form {
-            display: flex;
-            border-top: 1px solid #e0e0e0;
+        .tool-result {
+            margin-top: 8px;
             padding: 10px;
+            background: #eef7ff;
+            border-left: 4px solid #1f4fd8;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #123;
+        }
+
+        .input-area {
+            padding: 15px;
+            border-top: 1px solid #e5e8ef;
+            background: white;
+        }
+
+        .email-area {
+            display: none;
+            margin-bottom: 10px;
             gap: 8px;
         }
 
-        .chat-form input {
+        .email-area.active {
+            display: flex;
+        }
+
+        .email-area input {
             flex: 1;
             padding: 12px;
-            border: 1px solid #ccc;
-            border-radius: 20px;
+            border: 1px solid #ccd5e1;
+            border-radius: 10px;
             outline: none;
             font-size: 14px;
         }
 
-        .chat-form button {
-            background: #1a5d3a;
-            color: #fff;
+        .email-area button {
+            padding: 12px 18px;
             border: none;
-            padding: 0 20px;
-            border-radius: 20px;
+            background: #0f9fcb;
+            color: white;
+            border-radius: 10px;
             cursor: pointer;
-            font-size: 14px;
+            font-weight: bold;
         }
 
-        .chat-form button:hover { background: #14472c; }
+        .chat-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-form input {
+            flex: 1;
+            padding: 14px;
+            border: 1px solid #ccd5e1;
+            border-radius: 12px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .chat-form input:focus,
+        .email-area input:focus {
+            border-color: #1f4fd8;
+        }
+
+        .chat-form button {
+            padding: 14px 22px;
+            border: none;
+            background: #1f4fd8;
+            color: white;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        .chat-form button:hover,
+        .email-area button:hover {
+            opacity: 0.9;
+        }
+
+        .typing {
+            font-size: 14px;
+            color: #666;
+            font-style: italic;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .chat-container {
+                width: 100%;
+                height: 100vh;
+                border-radius: 0;
+            }
+
+            .message {
+                max-width: 88%;
+            }
+
+            .chat-form button {
+                padding: 14px 16px;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <div class="chat-container">
-        <div class="chat-header">
-            <h2>Raghava Real Estate</h2>
-            <p>Ask me anything about our company 🏡</p>
+
+<div class="chat-container">
+
+    <div class="chat-header">
+        <h2>Raghava AI Assistant</h2>
+        <p>Ask questions, create PDF, text file, or send email.</p>
+    </div>
+
+    <div id="chatBox" class="chat-box">
+        <div class="message-row bot">
+            <div class="message">
+                Hello! Ask me anything about Raghava Real Estate.
+                You can also say: "make PDF", "save as text file", or "send email".
+            </div>
+        </div>
+    </div>
+
+    <div class="input-area">
+
+        <div id="emailArea" class="email-area">
+            <input
+                type="email"
+                id="receiverEmail"
+                placeholder="Enter receiver email address"
+            >
+            <button onclick="sendWithEmail()">Send Mail</button>
         </div>
 
-        <div class="chat-body" id="chatBody">
-            <div class="msg bot-msg">Hello! Welcome to Raghava Real Estate. How can I help you today?</div>
-        </div>
-
-        <form class="chat-form" id="chatForm">
+        <form id="chatForm" class="chat-form">
             <input
                 type="text"
                 id="queryInput"
-                placeholder="Type your question..."
+                placeholder="Type your message..."
                 autocomplete="off"
-                required
-            />
+            >
             <button type="submit">Send</button>
         </form>
+
     </div>
 
-    <script>
-        const chatForm = document.getElementById("chatForm");
-        const queryInput = document.getElementById("queryInput");
-        const chatBody = document.getElementById("chatBody");
+</div>
 
-        function addMessage(text, sender) {
-            const msg = document.createElement("div");
-            msg.classList.add("msg", sender === "user" ? "user-msg" : "bot-msg");
-            msg.textContent = text;
-            chatBody.appendChild(msg);
-            chatBody.scrollTop = chatBody.scrollHeight;
+<script>
+    const chatBox = document.getElementById("chatBox");
+    const chatForm = document.getElementById("chatForm");
+    const queryInput = document.getElementById("queryInput");
+    const emailArea = document.getElementById("emailArea");
+    const receiverEmailInput = document.getElementById("receiverEmail");
+
+    let pendingEmailQuery = "";
+
+    function addMessage(sender, text, toolResult = null) {
+        const row = document.createElement("div");
+        row.className = "message-row " + sender;
+
+        const message = document.createElement("div");
+        message.className = "message";
+        message.innerText = text;
+
+        if (toolResult) {
+            const toolBox = document.createElement("div");
+            toolBox.className = "tool-result";
+            toolBox.innerText = "Tool Result:\n" + JSON.stringify(toolResult, null, 2);
+            message.appendChild(toolBox);
         }
 
-        chatForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            const query = queryInput.value.trim();
-            if (!query) return;
+        row.appendChild(message);
+        chatBox.appendChild(row);
 
-            // Show user's message
-            addMessage(query, "user");
-            queryInput.value = "";
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
 
-            try {
-                const res = await fetch("/ask", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/x-www-form-urlencoded" },
-                    body: new URLSearchParams({ query })
-                });
+    function addTyping() {
+        const row = document.createElement("div");
+        row.className = "message-row bot";
+        row.id = "typingRow";
 
-                const data = await res.json();
-                addMessage(data.response || "...", "bot");
-            } catch (err) {
-                addMessage("Something went wrong. Please try again.", "bot");
+        const message = document.createElement("div");
+        message.className = "message typing";
+        message.innerText = "Bot is thinking...";
+
+        row.appendChild(message);
+        chatBox.appendChild(row);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function removeTyping() {
+        const typingRow = document.getElementById("typingRow");
+        if (typingRow) {
+            typingRow.remove();
+        }
+    }
+
+    async function sendQuery(query, receiverEmail = "") {
+        const formData = new FormData();
+        formData.append("query", query);
+
+        if (receiverEmail) {
+            formData.append("receiver_email", receiverEmail);
+        }
+
+        addTyping();
+
+        try {
+            const response = await fetch("/ask", {
+                method: "POST",
+                body: formData
+            });
+
+            const data = await response.json();
+
+            removeTyping();
+
+            if (data.need_receiver_email) {
+                pendingEmailQuery = query;
+                emailArea.classList.add("active");
+                addMessage("bot", data.response || "Please enter receiver email address.");
+                return;
             }
-        });
-    </script>
+
+            if (data.success === false) {
+                addMessage("bot", data.response || "Something went wrong.");
+                return;
+            }
+
+            emailArea.classList.remove("active");
+            receiverEmailInput.value = "";
+
+            addMessage(
+                "bot",
+                data.response || "No response received.",
+                data.tool_result || null
+            );
+
+        } catch (error) {
+            removeTyping();
+            addMessage("bot", "Error: " + error.message);
+        }
+    }
+
+    chatForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const query = queryInput.value.trim();
+
+        if (!query) {
+            return;
+        }
+
+        addMessage("user", query);
+        queryInput.value = "";
+
+        sendQuery(query);
+    });
+
+    function sendWithEmail() {
+        const receiverEmail = receiverEmailInput.value.trim();
+
+        if (!receiverEmail) {
+            addMessage("bot", "Please enter a valid receiver email address.");
+            return;
+        }
+
+        if (!pendingEmailQuery) {
+            addMessage("bot", "No pending email request found.");
+            return;
+        }
+
+        addMessage("user", "Receiver email: " + receiverEmail);
+
+        emailArea.classList.remove("active");
+
+        sendQuery(pendingEmailQuery, receiverEmail);
+
+        pendingEmailQuery = "";
+    }
+</script>
+
 </body>
 </html>
