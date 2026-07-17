@@ -19,3 +19,4 @@ langchain-ollama
 flask
 reportlab
 python-dotenv
+langchain-google-genai
